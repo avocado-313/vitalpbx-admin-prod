@@ -162,6 +162,35 @@ export default {
 		}
 		return null;
 	},
+	// Billing version (1 or 2) of the selected business; null when unknown.
+	ActiveBillingVersion: () => {
+		const id = inp_AzeerBusiness.selectedOptionValue;
+		const business = (GetBusinessesList.data?.data?.items || []).find((b) => b.id === id);
+		const version = business?.billing_version;
+		return version === 1 || version === 2 ? version : null;
+	},
+	// Opens the minutes top-up of the business billing version.
+	OpenVoipMinutes: () => {
+		const version = this.ActiveBillingVersion();
+		if (version === 2) return showModal(modal_addMinutesV2.name);
+		if (version === 1) return showModal(topupModal.name);
+		return showAlert("Billing version unknown, reload the page", "error");
+	},
+	// Adds a billing v2 minute add-on.
+	SubmitAddMinutesV2: async () => {
+		if (!(Number(inp_v2Minutes.text) > 0)) return showAlert("Minutes must be greater than 0", "error");
+		if (inp_v2ExpiresAt.text && !/^\d{4}-\d{2}-\d{2}$/.test(inp_v2ExpiresAt.text)) {
+			return showAlert("Expires on must be YYYY-MM-DD", "error");
+		}
+		try {
+			const res = await AddVoipMinutesV2.run();
+			closeModal(modal_addMinutesV2.name);
+			showAlert(res?.message || "Minutes added", "success");
+			["inp_v2Minutes", "sel_v2Payment", "inp_v2Price", "inp_v2ExpiresAt", "inp_v2Note"].forEach((w) => resetWidget(w, true));
+		} catch (e) {
+			showAlert(AddVoipMinutesV2.data?.message || "Failed to add minutes", "error");
+		}
+	},
 	// Reset active data
 	resetActiveData: () => {
 		this.ActiveAgent = null;

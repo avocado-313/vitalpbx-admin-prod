@@ -1,0 +1,57 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 45,
+  "boxShadow": "none",
+  "buttonColor": "#231f20",
+  "buttonStyle": "PRIMARY_BUTTON",
+  "buttonVariant": "SECONDARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "text"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{ !functions.ActiveBillingVersion() }}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "scgtp80te5",
+  "leftColumn": 21,
+  "minWidth": 120,
+  "mobileBottomRow": 45,
+  "mobileLeftColumn": 21,
+  "mobileRightColumn": 54,
+  "mobileTopRow": 41,
+  "needsErrorInfo": false,
+  "onClick": "{{functions.OpenVoipMinutes();}}",
+  "parentId": "j6h2w9obwb",
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 54,
+  "text": "{{ functions.ActiveBillingVersion() === 2 ? '+ Add minutes (Billing v2)' : '$ Top up minutes (Billing v1)' }}",
+  "topRow": 41,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "viu1g0ivj1",
+  "widgetName": "btn_voipMinutes",
+  "dynamicPropertyPathList": [
+    {
+      "key": "isDisabled"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 45,
+  "bottomRow": 51,
   "boxShadow": "none",
   "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
   "buttonVariant": "PRIMARY",
@@ -35,8 +35,8 @@
   "mobileRightColumn": 62,
   "mobileTopRow": 33,
   "onClick": "{{functions.SubmitUpdateTenant();}}",
-  "originalBottomRow": 42,
-  "originalTopRow": 38,
+  "originalBottomRow": 51,
+  "originalTopRow": 47,
   "parentId": "j6h2w9obwb",
   "placement": "CENTER",
   "recaptchaType": "V3",
@@ -52,7 +52,7 @@
     "Buttons"
   ],
   "text": "Update",
-  "topRow": 41,
+  "topRow": 47,
   "type": "BUTTON_WIDGET",
   "version": 1,
   "widgetId": "wfzhr1q4m3",

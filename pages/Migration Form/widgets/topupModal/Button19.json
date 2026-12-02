@@ -29,7 +29,7 @@
   "mobileRightColumn": 63,
   "mobileTopRow": 18,
   "needsErrorInfo": false,
-  "onClick": "{{TopupTenant.run().then(() => {\n  closeModal(topupModal.name);\n  showAlert('Topup succeeded', 'success');\n  resetWidget(\"topupInput\", true);\n}).catch(() => {\n  showAlert('Failed to topup tenant wallet', 'error');\n});}}",
+  "onClick": "{{TopupTenant.run().then(() => {\n  closeModal(topupModal.name);\n  showAlert('Topup succeeded', 'success');\n  resetWidget(\"topupInput\", true);\n}).catch(() => {\n  showAlert(TopupTenant.data?.message || 'Failed to topup tenant wallet', 'error');\n});}}",
   "originalBottomRow": 27,
   "originalTopRow": 23,
   "parentId": "lemi19zawx",

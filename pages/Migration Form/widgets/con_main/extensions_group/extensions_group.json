@@ -3,7 +3,7 @@
   "backgroundColor": "#FFFFFF",
   "borderColor": "#E0DEDE",
   "borderWidth": "1",
-  "bottomRow": 112,
+  "bottomRow": 118,
   "boxShadow": "NONE",
   "children": [
     {
@@ -59,8 +59,8 @@
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 10,
   "minWidth": 450,
-  "originalBottomRow": 112,
-  "originalTopRow": 67,
+  "originalBottomRow": 118,
+  "originalTopRow": 73,
   "parentColumnSpace": 4.2890625,
   "parentId": "rq5spuom7k",
   "parentRowSpace": 10,
@@ -77,7 +77,7 @@
   "tags": [
     "Layout"
   ],
-  "topRow": 67,
+  "topRow": 73,
   "type": "CONTAINER_WIDGET",
   "version": 1,
   "widgetId": "2bpjzl83y4",

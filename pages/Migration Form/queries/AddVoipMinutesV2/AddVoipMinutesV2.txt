@@ -1,0 +1,9 @@
+{{
+{
+	"minutes": Number(inp_v2Minutes.text),
+	"payment_mode": sel_v2Payment.selectedOptionValue,
+	"price_sar": sel_v2Payment.selectedOptionValue === "paid" && inp_v2Price.text !== "" ? Number(inp_v2Price.text) : undefined,
+	"expires_at": inp_v2ExpiresAt.text || undefined,
+	"note": inp_v2Note.text || undefined
+}
+}}
