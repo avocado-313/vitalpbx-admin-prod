@@ -1,0 +1,11 @@
+{{
+{
+  "tenant_id": parseInt(inp_updateTenantId.selectedOptionValue),
+  "super_username": inp_vpbxUpdateTenantUsername.text,
+  "super_password": inp_vpbxUpdateTenantPassword.text,
+	"is_ai_enabled": sw_aiEnabled.isSwitchedOn,
+	"is_csat_enabled": sw_csatEnabled.isSwitchedOn,
+	"is_active": sw_tenantActive.isSwitchedOn,
+	"number_source": dd_numberSource.selectedOptionValue
+}
+}}

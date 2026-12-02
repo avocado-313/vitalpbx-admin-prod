@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "6567206472f6553cc746820f_656825a2b58b960848b3f9cd",
+  "id": "Login_auth",
+  "unpublishedCollection": {
+    "name": "auth",
+    "pageId": "Login",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "tokenCheckInterval",
+        "value": "null"
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+{{
+_.pick(tbl_business_extensions.updatedRow,
+			 "email","username","plain_password","agent_id","profile_id","extension_code","webrtc_username","webrtc_password")
+}}

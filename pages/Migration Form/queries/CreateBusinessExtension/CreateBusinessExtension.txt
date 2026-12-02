@@ -1,0 +1,12 @@
+{{
+{
+	agent_id:parseInt(inp_ext_agent_id.selectedOptionValue) || '',
+	email:inp_ext_email.text,
+	extension_code:inp_ext_code.text,
+	username: inp_ext_username.text,
+	plain_password: inp_ext_password.text,
+	profile_id:inp_ext_profile_id.selectedOptionValue || 'portal',
+	webrtc_username:inp_ext_webrtc_username.text,
+	webrtc_password:inp_ext_webrtc_password.text
+}
+}}

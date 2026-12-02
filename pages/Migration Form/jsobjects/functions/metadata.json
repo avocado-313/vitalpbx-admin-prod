@@ -1,0 +1,32 @@
+{
+  "gitSyncId": "67ac45fe93f27170a935402f_67ac4b4793f27170a935404d",
+  "id": "Migration Form_functions",
+  "unpublishedCollection": {
+    "name": "functions",
+    "pageId": "Migration Form",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "ActiveAgent",
+        "value": "null"
+      },
+      {
+        "name": "ActiveAgentExtension",
+        "value": "null"
+      },
+      {
+        "name": "ActiveBusinessId",
+        "value": "null"
+      },
+      {
+        "name": "ActiveTenant",
+        "value": "null"
+      },
+      {
+        "name": "SelectedTenant",
+        "value": "null"
+      }
+    ]
+  }
+}

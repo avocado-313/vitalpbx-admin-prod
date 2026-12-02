@@ -1,0 +1,5 @@
+{{
+{
+	extension_ids: tbl_business_extensions.selectedRows.map(row => `${row.id}`) || []
+}
+}}

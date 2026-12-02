@@ -1,0 +1,121 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 5,
+  "boxShadow": "none",
+  "buttonVariant": "PRIMARY",
+  "childStylesheet": {
+    "button": {
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}"
+    }
+  },
+  "displayName": "Button Group",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "groupButtons.groupButton2.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButtonhp1axdtu50.isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "groupButtons.groupButton2.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButtonhp1axdtu50.isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "groupButtons.groupButton1.onClick"
+    },
+    {
+      "key": "groupButtons.groupButton2.onClick"
+    },
+    {
+      "key": "groupButtons.groupButtonhp1axdtu50.onClick"
+    }
+  ],
+  "groupButtons": {
+    "groupButton1": {
+      "buttonColor": "#f1f5f9",
+      "buttonType": "SIMPLE",
+      "iconName": "refresh",
+      "id": "groupButton1",
+      "index": 0,
+      "isDisabled": false,
+      "isVisible": true,
+      "label": "Reload",
+      "menuItems": {},
+      "onClick": "{{GetBusinessExtensionsList.run()}}",
+      "placement": "CENTER",
+      "widgetId": ""
+    },
+    "groupButton2": {
+      "buttonColor": "#dbeafe",
+      "buttonType": "SIMPLE",
+      "iconName": "following",
+      "id": "groupButton2",
+      "index": 1,
+      "isDisabled": "{{!tbl_business_extensions.selectedRows?.length}}",
+      "isVisible": true,
+      "label": "Sync Roles",
+      "menuItems": {},
+      "onClick": "{{SyncExtensionRoles.run().then(() => {\n  GetBusinessExtensionsList.run();\n});}}",
+      "placement": "CENTER",
+      "widgetId": ""
+    },
+    "groupButtonhp1axdtu50": {
+      "buttonColor": "#ef4444",
+      "buttonType": "SIMPLE",
+      "iconName": "exclude-row",
+      "id": "groupButtonhp1axdtu50",
+      "index": 2,
+      "isDisabled": "{{ tbl_business_extensions.selectedRows.length !== 1}}",
+      "isVisible": true,
+      "itemType": "BUTTON",
+      "label": "Delete",
+      "menuItems": {},
+      "onClick": "{{Delete_Business_Extension.run().then(() => {\n  GetBusinessExtensionsList.run();\n});}}",
+      "placement": "CENTER",
+      "widgetId": "9zx2da86pm"
+    }
+  },
+  "hideCard": false,
+  "iconSVG": "/static/media/icon.bb8db4853027d74a78963c3375841e4b.svg",
+  "isCanvas": false,
+  "isDeprecated": false,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "xsi20etby0",
+  "leftColumn": 0,
+  "minWidth": 450,
+  "mobileBottomRow": 5,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 24,
+  "mobileTopRow": 1,
+  "orientation": "horizontal",
+  "parentColumnSpace": 15.7789306640625,
+  "parentId": "vn42c28ofr",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 20,
+  "searchTags": [
+    "click",
+    "submit"
+  ],
+  "tags": [
+    "Buttons"
+  ],
+  "topRow": 1,
+  "type": "BUTTON_GROUP_WIDGET",
+  "version": 1,
+  "widgetId": "8584ezoi8k",
+  "widgetName": "ButtonGroup1"
+}

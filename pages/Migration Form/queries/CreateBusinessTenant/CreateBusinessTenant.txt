@@ -1,0 +1,7 @@
+{
+  "tenant_id": {{parseInt(inp_tenant_id?.selectedOptionValue)  || ''}},
+  "super_username": {{inp_tanant_super_username.text}},
+  "super_password": {{inp_tanant_super_password.text}},
+	"is_ai_enabled": {{sw_ai.isSwitchedOn}},
+	"is_csat_enabled": {{sw_csat.isSwitchedOn}}
+}

@@ -1,0 +1,43 @@
+{
+  "animateLoading": true,
+  "bottomRow": 23,
+  "capSide": 0,
+  "capType": "nc",
+  "displayName": "Divider",
+  "dividerColor": "#858282",
+  "dynamicBindingPathList": [],
+  "hideCard": false,
+  "iconSVG": "/static/media/icon.3b7d47d7bd70da418a827287042cbb7f.svg",
+  "isDeprecated": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "bsavebowwz",
+  "leftColumn": 11,
+  "minWidth": 450,
+  "mobileBottomRow": 23,
+  "mobileLeftColumn": 11,
+  "mobileRightColumn": 31,
+  "mobileTopRow": 19,
+  "orientation": "horizontal",
+  "originalBottomRow": 23,
+  "originalTopRow": 19,
+  "parentColumnSpace": 15.3232421875,
+  "parentId": "81mranvnct",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 55,
+  "searchTags": [
+    "line"
+  ],
+  "strokeStyle": "solid",
+  "tags": [
+    "Layout"
+  ],
+  "thickness": 2,
+  "topRow": 19,
+  "type": "DIVIDER_WIDGET",
+  "version": 1,
+  "widgetId": "99yxi3f51z",
+  "widgetName": "Divider1"
+}

@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "67ac45fe93f27170a935402f_681cbc3bf2f40d50f01ca9da",
+  "id": "Migration Form_auth",
+  "unpublishedCollection": {
+    "name": "auth",
+    "pageId": "Migration Form",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "tokenCheckInterval",
+        "value": "null"
+      }
+    ]
+  }
+}

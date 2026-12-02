@@ -1,0 +1,1 @@
+{{_.pick(tbl_data.updatedRow,["cloud_username","cloud_password","username","password","host","port"])}}
