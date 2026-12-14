@@ -111,14 +111,15 @@ export default {
 			showAlert("Please Select the Business First","Warning");
 			return false;
 		}
-		return CreateBusinessTenant.run().then((res)=>{
-			this.ActiveTenant = null;
-			GetBusinessTenant.run();//.then(()=>this.UpdateTenantIdChanged())
-			return res;
-		}).catch(err=>{
-			showAlert("Can't create a new Tenant for now, please refresh the page and try again","error");
-			return err;
-		})
+		try {
+			await CreateBusinessTenant.run();
+			closeModal(modal_new_tanant.name);
+			showAlert("Tenant Added Successflully", "success");
+			GetTenantAttachments.run();
+			await this.BusinessIdChanged();
+		} catch (e) {
+			showAlert(CreateBusinessTenant.data?.message || "Can't create a new Tenant for now, please refresh the page and try again", "error");
+		}
 	},
 	SubmitNewExtension: async () => {
 		if (!this.ActiveAgent) return showAlert("Select an agent before adding an extension", "error");
@@ -131,9 +132,11 @@ export default {
 		try {
 			await UpdateBusinessTenant.run();
 			showAlert("Tenant updated successfully", "success");
+			GetBusinessTenant.run();
+			GetTenantAttachments.run();
 		} catch (error) {
 			console.error("Tenant update error:", error);
-			showAlert(error.message, "error");
+			showAlert(UpdateBusinessTenant.data?.message || error.message, "error");
 		}
 	},
 
@@ -189,6 +192,44 @@ export default {
 			["inp_v2Minutes", "sel_v2Payment", "inp_v2Price", "inp_v2ExpiresAt", "inp_v2Note"].forEach((w) => resetWidget(w, true));
 		} catch (e) {
 			showAlert(AddVoipMinutesV2.data?.message || "Failed to add minutes", "error");
+		}
+	},
+	// Attached tenant of every business, from GetTenantAttachments.
+	Attachments: () => GetTenantAttachments.data?.data || [],
+	// The other business that holds tenantId, or null. The business's own tenant is never taken.
+	TenantOwner: (tenantId) => {
+		if (!tenantId || `${tenantId}` === `${GetBusinessTenant.data?.data?.tenant_id}`) return null;
+		return this.Attachments().find((a) => `${a.tenant_id}` === `${tenantId}` && a.business_id !== this.ActiveBusinessId) || null;
+	},
+	TenantTakenText: (tenantId) => {
+		const owner = this.TenantOwner(tenantId);
+		if (!owner) return "";
+		return `Tenant ${owner.tenant_id} is attached to ${owner.business_name || "another business"} (${owner.business_id}). Move it from that business first.`;
+	},
+	// PBX tenants for the tenant dropdowns. A tenant of another business shows that business.
+	TenantOptions: () => (GetVitalTenents.data?.data || []).map((t) => {
+		const owner = this.Attachments().find((a) => `${a.tenant_id}` === `${t.tenant_id}` && a.business_id !== this.ActiveBusinessId);
+		const taken = owner ? ` · attached to ${owner.business_name || owner.business_id}` : "";
+		return { label: `${t.description} ( ${t.name} )${taken}`, value: t.tenant_id };
+	}),
+	// Businesses with no tenant: where a tenant can move to.
+	MoveTargets: () => {
+		const taken = new Set(this.Attachments().map((a) => a.business_id));
+		return (GetBusinessesList.data?.data?.items || [])
+			.filter((b) => !taken.has(b.id) && b.id !== this.ActiveBusinessId)
+			.map((b) => ({ label: `${b.display_name} - ${b.id}`, value: b.id }));
+	},
+	// Moves the tenant of the selected business to another business. Past calls stay here.
+	SubmitMoveTenant: async () => {
+		try {
+			const res = await MoveBusinessTenant.run();
+			closeModal(modal_move_tenant.name);
+			showAlert(res?.message || "Tenant moved", "success");
+			resetWidget("sel_moveTarget", true);
+			await GetTenantAttachments.run();
+			await this.BusinessIdChanged();
+		} catch (e) {
+			showAlert(MoveBusinessTenant.data?.message || "Failed to move the tenant", "error");
 		}
 	},
 	// Reset active data

@@ -13,6 +13,9 @@
     },
     {
       "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
     }
   ],
   "dynamicTriggerPathList": [
@@ -24,16 +27,16 @@
   "iconSVG": "/static/media/icon.05d209fafeb13a8569e3b4e97069d9ee.svg",
   "isDefaultClickDisabled": true,
   "isDeprecated": false,
-  "isDisabled": false,
+  "isDisabled": "{{!!functions.TenantOwner(inp_updateTenantId.selectedOptionValue)}}",
   "isLoading": false,
   "isVisible": true,
   "key": "vjtnxm6cso",
-  "leftColumn": 38,
+  "leftColumn": 42,
   "minWidth": 120,
-  "mobileBottomRow": 37,
-  "mobileLeftColumn": 46,
-  "mobileRightColumn": 62,
-  "mobileTopRow": 33,
+  "mobileBottomRow": 51,
+  "mobileLeftColumn": 42,
+  "mobileRightColumn": 61,
+  "mobileTopRow": 47,
   "onClick": "{{functions.SubmitUpdateTenant();}}",
   "originalBottomRow": 51,
   "originalTopRow": 47,
@@ -43,7 +46,7 @@
   "renderMode": "CANVAS",
   "resetFormOnClick": false,
   "responsiveBehavior": "hug",
-  "rightColumn": 57,
+  "rightColumn": 61,
   "searchTags": [
     "click",
     "submit"
@@ -56,5 +59,10 @@
   "type": "BUTTON_WIDGET",
   "version": 1,
   "widgetId": "wfzhr1q4m3",
-  "widgetName": "Button12"
+  "widgetName": "Button12",
+  "dynamicPropertyPathList": [
+    {
+      "key": "isDisabled"
+    }
+  ]
 }

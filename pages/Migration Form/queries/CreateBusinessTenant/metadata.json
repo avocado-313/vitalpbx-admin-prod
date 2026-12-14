@@ -11,7 +11,7 @@
           "value": "application/json"
         }
       ],
-      "body": "{\n  \"tenant_id\": {{parseInt(inp_tenant_id?.selectedOptionValue)  || ''}},\n  \"super_username\": {{inp_tanant_super_username.text}},\n  \"super_password\": {{inp_tanant_super_password.text}},\n\t\"is_ai_enabled\": {{sw_ai.isSwitchedOn}},\n\t\"is_csat_enabled\": {{sw_csat.isSwitchedOn}}\n}",
+      "body": "{\n  \"tenant_id\": {{parseInt(inp_tenant_id?.selectedOptionValue)  || ''}},\n  \"super_username\": {{inp_tanant_super_username.text}},\n  \"super_password\": {{inp_tanant_super_password.text}},\n\t\"is_ai_enabled\": {{sw_ai.isSwitchedOn}},\n\t\"is_csat_enabled\": {{sw_csat.isSwitchedOn}},\n\t\"number_source\": {{sel_newNumberSource.selectedOptionValue}}\n}",
       "bodyFormData": [],
       "encodeParamsToggle": true,
       "formData": {

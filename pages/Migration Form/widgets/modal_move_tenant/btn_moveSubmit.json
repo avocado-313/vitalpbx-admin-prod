@@ -1,0 +1,54 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 29,
+  "boxShadow": "none",
+  "buttonColor": "#D92D20",
+  "buttonStyle": "PRIMARY_BUTTON",
+  "buttonVariant": "SECONDARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{!sel_moveTarget.selectedOptionValue}}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "2ixogven0h",
+  "leftColumn": 41,
+  "minWidth": 120,
+  "mobileBottomRow": 29,
+  "mobileLeftColumn": 41,
+  "mobileRightColumn": 61,
+  "mobileTopRow": 25,
+  "needsErrorInfo": false,
+  "onClick": "{{functions.SubmitMoveTenant();}}",
+  "parentId": "qqqz0l4h31",
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 61,
+  "text": "Move tenant",
+  "topRow": 25,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "xti13rfr39",
+  "widgetName": "btn_moveSubmit",
+  "dynamicPropertyPathList": [
+    {
+      "key": "isDisabled"
+    }
+  ]
+}

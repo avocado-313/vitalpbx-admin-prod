@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 37,
+  "bottomRow": 44,
   "boxShadow": "none",
   "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
   "buttonVariant": "PRIMARY",
@@ -13,9 +13,16 @@
     },
     {
       "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
     }
   ],
-  "dynamicPropertyPathList": [],
+  "dynamicPropertyPathList": [
+    {
+      "key": "isDisabled"
+    }
+  ],
   "dynamicTriggerPathList": [
     {
       "key": "onClick"
@@ -25,17 +32,17 @@
   "iconSVG": "/static/media/icon.05d209fafeb13a8569e3b4e97069d9ee.svg",
   "isDefaultClickDisabled": true,
   "isDeprecated": false,
-  "isDisabled": false,
+  "isDisabled": "{{!!functions.TenantOwner(inp_tenant_id.selectedOptionValue)}}",
   "isLoading": false,
   "isVisible": true,
   "key": "pgrans3nmf",
   "leftColumn": 46,
   "minWidth": 120,
-  "mobileBottomRow": 37,
+  "mobileBottomRow": 44,
   "mobileLeftColumn": 46,
   "mobileRightColumn": 62,
-  "mobileTopRow": 33,
-  "onClick": "{{CreateBusinessTenant.run().then(() => {\n  GetBusinessTenant.run().then(() => {\n    showAlert('Tenant Added Successflully');\n  });\n  closeModal('modal_new_tanant');\n}).catch(() => {\n  showAlert('Faild to Add this tenant Data', 'error');\n});}}",
+  "mobileTopRow": 40,
+  "onClick": "{{functions.SubmitNewTenant();}}",
   "parentId": "75or7h714x",
   "placement": "CENTER",
   "recaptchaType": "V3",
@@ -51,7 +58,7 @@
     "Buttons"
   ],
   "text": "Submit",
-  "topRow": 33,
+  "topRow": 40,
   "type": "BUTTON_WIDGET",
   "version": 1,
   "widgetId": "ew315hc2vc",
