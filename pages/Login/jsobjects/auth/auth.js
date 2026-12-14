@@ -2,9 +2,10 @@ export default {
 
 	tokenCheckInterval: null,
 	// Validate session before navigating
+	// navigateTo keeps ?branch= in the URL: Appsmith reloads appsmith.store from a branch-suffixed localStorage key, so a URL without it loses the session on refresh.
 	ValidateSession: () => {
 		if (!appsmith.store?.token || !this.isTokenValid(appsmith.store?.token) || !appsmith.store?.user) {
-			navigateTo("Login");
+			navigateTo("Login", { branch: appsmith.URL.queryParams.branch || "master" });
 			showAlert("Session expired, please log in again.", "error");
 			return false;
 		}
@@ -15,7 +16,7 @@ export default {
 					console.log("invalid token")
 					clearInterval(this.tokenCheckInterval); // Stop further checks
 					this.tokenCheckInterval = null; // Reset variable
-					navigateTo("Login");
+					navigateTo("Login", { branch: appsmith.URL.queryParams.branch || "master" });
 					showAlert("Session expired, please log in again.", "error");
 				}
 			}, 5000);
@@ -41,7 +42,7 @@ export default {
 			removeValue("token"),
 			clearInterval(this.tokenCheckInterval)
 		])
-		navigateTo("Login")
+		navigateTo("Login", { branch: appsmith.URL.queryParams.branch || "master" })
 	},
 	
 	signIn: async () => {
@@ -55,7 +56,7 @@ export default {
       storeValue('token', oauth_token)
         .then(() => {
           storeValue('user', user);
-          navigateTo("Migration Form");
+          navigateTo("Migration Form", { branch: appsmith.URL.queryParams.branch || "master" });
           showAlert('Welcome back ' + user.name, 'success');
         });
 
