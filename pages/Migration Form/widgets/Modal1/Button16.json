@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 22,
+  "bottomRow": 27,
   "boxShadow": "none",
   "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
   "buttonStyle": "PRIMARY_BUTTON",
@@ -13,20 +13,34 @@
     },
     {
       "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
     }
   ],
   "isDefaultClickDisabled": true,
-  "isDisabled": false,
+  "isDisabled": "{{!sel_moveTarget.selectedOptionValue}}",
   "isLoading": false,
   "isVisible": true,
   "key": "gaganoq0gp",
   "leftColumn": 47,
   "minWidth": 120,
-  "mobileBottomRow": 22,
+  "mobileBottomRow": 27,
   "mobileLeftColumn": 47,
   "mobileRightColumn": 63,
-  "mobileTopRow": 18,
+  "mobileTopRow": 23,
   "needsErrorInfo": false,
+  "onClick": "{{MoveBusinessTenant.run().then(() => {\n  closeModal(Modal1.name);\n  showAlert(MoveBusinessTenant.data?.message || 'Tenant moved', 'success');\n  resetWidget(\"sel_moveTarget\", true);\n  functions.BusinessIdChanged();\n}).catch(() => {\n  showAlert(MoveBusinessTenant.data?.message || 'Failed to move the tenant', 'error');\n});}}",
   "parentId": "b3g43p77w1",
   "placement": "CENTER",
   "recaptchaType": "V3",
@@ -34,8 +48,8 @@
   "resetFormOnClick": false,
   "responsiveBehavior": "hug",
   "rightColumn": 63,
-  "text": "Confirm",
-  "topRow": 18,
+  "text": "Move tenant",
+  "topRow": 23,
   "type": "BUTTON_WIDGET",
   "version": 1,
   "widgetId": "6c85ngumqs",
